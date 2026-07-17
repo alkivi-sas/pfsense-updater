@@ -1,0 +1,20 @@
+# Firewall inventory.
+#
+# Each firewall lists the addresses it can be reached on, in order of
+# preference. They are tried one after the other until one answers, which is
+# what makes an upgrade survive a WAN failover.
+
+firewalls:
+  gateway.site-a:
+    endpoints:
+      - fw-a.example.net:2201
+      - 198.51.100.10:2201
+
+  gateway.site-b:
+    endpoints:
+      - fw-b.example.net:2201
+
+  gateway.site-b-backup:
+    endpoints:
+      - fw-b-backup.example.net:2201
+    is_backup: true
